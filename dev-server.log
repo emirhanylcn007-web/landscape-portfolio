@@ -1,0 +1,638 @@
+
+> dev
+> next dev
+
+▲ Next.js 16.2.12 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.35:3000
+✓ Ready in 455ms
+
+ GET /projects/kizilay-camp 200 in 691ms (next.js: 439ms, generate-params: 292ms, application-code: 252ms)
+ GET /projects/kizilay-camp 200 in 56ms (next.js: 6ms, generate-params: 4ms, application-code: 50ms)
+Error: Response body exceeded maximum size of 50000000 bytes
+    at ignore-listed frames {
+  code: 'ERR_MAX_BODY_SIZE_EXCEEDED'
+}
+⨯ unhandledRejection: Error: Response body exceeded maximum size of 50000000 bytes
+    at ignore-listed frames {
+  code: 'ERR_MAX_BODY_SIZE_EXCEEDED'
+}
+⨯ unhandledRejection:  Error: Response body exceeded maximum size of 50000000 bytes
+    at ignore-listed frames {
+  code: 'ERR_MAX_BODY_SIZE_EXCEEDED'
+}
+ GET /projects/80s-coastal-park 200 in 91ms (next.js: 9ms, generate-params: 6ms, application-code: 82ms)
+ GET / 200 in 242ms (next.js: 35ms, application-code: 207ms)
+ GET /projects/kizilay-camp 200 in 262ms (next.js: 56ms, generate-params: 4ms, application-code: 206ms)
+ GET / 200 in 191ms (next.js: 45ms, application-code: 146ms)
+ GET / 200 in 63ms (next.js: 6ms, application-code: 57ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <V attribute="class" defaultTheme="system" enableSystem={true} disableTransitionOnChange={true}>
+      <script>
+      <LenisProvider>
+        <RouteScrollReset>
+        <Header>
+        <main>
+        <Footer>
+          <footer ref={{current:null}} className="relative w..." aria-labelledby="footer-hea...">
+            <h2>
+            <Container>
+              <div className="mx-auto px...">
+                <motion.div initial={{opacity:0,y:20}} animate={{}} transition={{duration:0.7, ...}} ...>
+                  <div className="pb-16 pt-2..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                    <div className="grid gap-1...">
+                      <div className="md:col-spa...">
+                        <LinkComponent>
+                        <p>
+                        <p>
+                        <div className="mt-8 flex ...">
+                          <img
+                            alt="EY Landscape Architecture"
+                            fetchPriority={undefined}
+                            loading="lazy"
++                           width={509}
+-                           width="469"
++                           height={192}
+-                           height="193"
+                            decoding="async"
+                            data-nimg="1"
+                            className="h-11 w-auto opacity-80"
+                            style={{color:"transparent"}}
+                            sizes={undefined}
+                            srcSet={undefined}
++                           src="/_next/static/media/ey-logo-horizontal-dark.1d2odwtbr4ow2.svg"
+-                           src="/_next/static/media/ey-logo-horizontal-light.2idkhiq1qippm.svg"
+                            ref={function}
+                            onLoad={function onLoad}
+                            onError={function onError}
+                          >
+                      ...
+                ...
+ 
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at emitPendingHydrationWarnings (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3438:13)
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6885:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:131)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopConcurrentByScheduler (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9551:58)
+    at renderRootConcurrent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9534:71)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:150)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+ GET / 200 in 76ms (next.js: 8ms, application-code: 69ms)
+ GET / 200 in 59ms (next.js: 3ms, application-code: 56ms)
+ GET / 200 in 55ms (next.js: 3ms, application-code: 53ms)
+ GET / 200 in 52ms (next.js: 3ms, application-code: 50ms)
+ GET / 200 in 125ms (next.js: 5ms, application-code: 120ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <V attribute="class" defaultTheme="system" enableSystem={true} disableTransitionOnChange={true}>
+      <script>
+      <LenisProvider>
+        <RouteScrollReset>
+        <Header>
+        <main>
+        <Footer>
+          <footer ref={{current:null}} className="relative w..." aria-labelledby="footer-hea...">
+            <h2>
+            <Container>
+              <div className="mx-auto px...">
+                <motion.div initial={{opacity:0,y:20}} animate={{}} transition={{duration:0.7, ...}} ...>
+                  <div className="pb-16 pt-2..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                    <div className="grid gap-1...">
+                      <div className="md:col-spa...">
+                        <LinkComponent>
+                        <p>
+                        <p>
+                        <div className="mt-8 flex ...">
+                          <img
+                            alt="EY Landscape Architecture"
+                            fetchPriority={undefined}
+                            loading="lazy"
++                           width={509}
+-                           width="469"
++                           height={192}
+-                           height="193"
+                            decoding="async"
+                            data-nimg="1"
+                            className="h-11 w-auto opacity-80"
+                            style={{color:"transparent"}}
+                            sizes={undefined}
+                            srcSet={undefined}
++                           src="/_next/static/media/ey-logo-horizontal-dark.1d2odwtbr4ow2.svg"
+-                           src="/_next/static/media/ey-logo-horizontal-light.2idkhiq1qippm.svg"
+                            ref={function}
+                            onLoad={function onLoad}
+                            onError={function onError}
+                          >
+                      ...
+                ...
+ 
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at emitPendingHydrationWarnings (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3438:13)
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6885:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:131)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopConcurrentByScheduler (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9551:58)
+    at renderRootConcurrent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9534:71)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:150)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+ GET / 200 in 63ms (next.js: 3ms, application-code: 60ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <V attribute="class" defaultTheme="system" enableSystem={true} disableTransitionOnChange={true}>
+      <script>
+      <LenisProvider>
+        <RouteScrollReset>
+        <Header>
+        <main>
+        <Footer>
+          <footer ref={{current:null}} className="relative w..." aria-labelledby="footer-hea...">
+            <h2>
+            <Container>
+              <div className="mx-auto px...">
+                <motion.div initial={{opacity:0,y:20}} animate={{}} transition={{duration:0.7, ...}} ...>
+                  <div className="pb-16 pt-2..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                    <div className="grid gap-1...">
+                      <div className="md:col-spa...">
+                        <LinkComponent>
+                        <p>
+                        <p>
+                        <div className="mt-8 flex ...">
+                          <img
+                            alt="EY Landscape Architecture"
+                            fetchPriority={undefined}
+                            loading="lazy"
++                           width={509}
+-                           width="469"
++                           height={192}
+-                           height="193"
+                            decoding="async"
+                            data-nimg="1"
+                            className="h-11 w-auto opacity-80"
+                            style={{color:"transparent"}}
+                            sizes={undefined}
+                            srcSet={undefined}
++                           src="/_next/static/media/ey-logo-horizontal-dark.1d2odwtbr4ow2.svg"
+-                           src="/_next/static/media/ey-logo-horizontal-light.2idkhiq1qippm.svg"
+                            ref={function}
+                            onLoad={function onLoad}
+                            onError={function onError}
+                          >
+                      ...
+                ...
+ 
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at emitPendingHydrationWarnings (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3438:13)
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6885:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:131)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopConcurrentByScheduler (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9551:58)
+    at renderRootConcurrent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9534:71)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:150)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+ GET / 200 in 67ms (next.js: 3ms, application-code: 63ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <V attribute="class" defaultTheme="system" enableSystem={true} disableTransitionOnChange={true}>
+      <script>
+      <LenisProvider>
+        <RouteScrollReset>
+        <Header>
+        <main>
+        <Footer>
+          <footer ref={{current:null}} className="relative w..." aria-labelledby="footer-hea...">
+            <h2>
+            <Container>
+              <div className="mx-auto px...">
+                <motion.div initial={{opacity:0,y:20}} animate={{}} transition={{duration:0.7, ...}} ...>
+                  <div className="pb-16 pt-2..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                    <div className="grid gap-1...">
+                      <div className="md:col-spa...">
+                        <LinkComponent>
+                        <p>
+                        <p>
+                        <div className="mt-8 flex ...">
+                          <img
+                            alt="EY Landscape Architecture"
+                            fetchPriority={undefined}
+                            loading="lazy"
++                           width={509}
+-                           width="469"
++                           height={192}
+-                           height="193"
+                            decoding="async"
+                            data-nimg="1"
+                            className="h-11 w-auto opacity-80"
+                            style={{color:"transparent"}}
+                            sizes={undefined}
+                            srcSet={undefined}
++                           src="/_next/static/media/ey-logo-horizontal-dark.1d2odwtbr4ow2.svg"
+-                           src="/_next/static/media/ey-logo-horizontal-light.2idkhiq1qippm.svg"
+                            ref={function}
+                            onLoad={function onLoad}
+                            onError={function onError}
+                          >
+                      ...
+                ...
+ 
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at emitPendingHydrationWarnings (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3438:13)
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6885:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:131)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopConcurrentByScheduler (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9551:58)
+    at renderRootConcurrent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9534:71)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:150)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+ GET / 200 in 56ms (next.js: 4ms, application-code: 53ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <V attribute="class" defaultTheme="system" enableSystem={true} disableTransitionOnChange={true}>
+      <script>
+      <LenisProvider>
+        <RouteScrollReset>
+        <Header>
+        <main>
+        <Footer>
+          <footer ref={{current:null}} className="relative w..." aria-labelledby="footer-hea...">
+            <h2>
+            <Container>
+              <div className="mx-auto px...">
+                <motion.div initial={{opacity:0,y:20}} animate={{}} transition={{duration:0.7, ...}} ...>
+                  <div className="pb-16 pt-2..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                    <div className="grid gap-1...">
+                      <div className="md:col-spa...">
+                        <LinkComponent>
+                        <p>
+                        <p>
+                        <div className="mt-8 flex ...">
+                          <img
+                            alt="EY Landscape Architecture"
+                            fetchPriority={undefined}
+                            loading="lazy"
++                           width={509}
+-                           width="469"
++                           height={192}
+-                           height="193"
+                            decoding="async"
+                            data-nimg="1"
+                            className="h-11 w-auto opacity-80"
+                            style={{color:"transparent"}}
+                            sizes={undefined}
+                            srcSet={undefined}
++                           src="/_next/static/media/ey-logo-horizontal-dark.1d2odwtbr4ow2.svg"
+-                           src="/_next/static/media/ey-logo-horizontal-light.2idkhiq1qippm.svg"
+                            ref={function}
+                            onLoad={function onLoad}
+                            onError={function onError}
+                          >
+                      ...
+                ...
+ 
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at emitPendingHydrationWarnings (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3438:13)
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6885:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:131)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopConcurrentByScheduler (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9551:58)
+    at renderRootConcurrent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9534:71)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:150)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+✓ Compiled in 95ms
+ GET / 200 in 118ms (next.js: 84ms, application-code: 34ms)
+✓ Compiled in 42ms
+ GET / 200 in 102ms (next.js: 58ms, application-code: 44ms)
+ GET / 200 in 224ms (next.js: 4ms, application-code: 220ms)
+ GET / 200 in 59ms (next.js: 5ms, application-code: 55ms)
+ GET / 200 in 68ms (next.js: 5ms, application-code: 63ms)
+ GET / 200 in 55ms (next.js: 3ms, application-code: 52ms)
+ GET /projects/kizilay-camp 200 in 319ms (next.js: 61ms, generate-params: 7ms, application-code: 259ms)
+ GET /projects/80s-coastal-park 200 in 71ms (next.js: 6ms, generate-params: 4ms, application-code: 65ms)
+ GET / 200 in 50ms (next.js: 3ms, application-code: 48ms)
+ GET / 200 in 90ms (next.js: 3ms, application-code: 87ms)
+ GET /projects 200 in 116ms (next.js: 75ms, application-code: 41ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_1ybzpk2._.js:2489:13)
+ GET /projects/kizilay-camp 200 in 37ms (next.js: 14ms, generate-params: 10ms, application-code: 23ms)
+ GET /about 200 in 54ms (next.js: 35ms, application-code: 19ms)
+ GET /contact 200 in 58ms (next.js: 38ms, application-code: 19ms)
+ GET /about 200 in 19ms (next.js: 3ms, application-code: 16ms)
+ GET /projects 200 in 21ms (next.js: 3ms, application-code: 18ms)
+ GET /projects/80s-coastal-park 200 in 41ms (next.js: 14ms, generate-params: 10ms, application-code: 27ms)
+ GET / 200 in 26ms (next.js: 3ms, application-code: 23ms)
+ GET / 200 in 200ms (next.js: 32ms, application-code: 168ms)
+ GET / 200 in 56ms (next.js: 3ms, application-code: 54ms)
+ GET / 200 in 64ms (next.js: 4ms, application-code: 60ms)
+ GET / 200 in 53ms (next.js: 3ms, application-code: 50ms)
+✓ Compiled in 362ms
+ GET / 200 in 290ms (next.js: 90ms, application-code: 200ms)
+ GET /projects/80s-coastal-park 200 in 161ms (next.js: 80ms, generate-params: 6ms, application-code: 80ms)
+[browser] Uncaught ReferenceError: useState is not defined
+    at Footer (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/_0apypc3._.js?id=%255Bproject%255D%252Fsrc%252Fcomponents%252Flayout%252Ffooter.tsx+%255Bapp-client%255D+%2528ecmascript%2529:65:35)
+    at Object.react_stack_bottom_frame (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:15037:24)
+    at renderWithHooks (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:4620:24)
+    at updateFunctionComponent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6081:21)
+    at beginWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6665:639)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9555:97)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:186)
+    at performSyncWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10263:9)
+    at flushSyncWorkAcrossRoots_impl (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10179:316)
+    at processRootScheduleInMicrotask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10200:106)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10274:158)
+    at RootLayout (src\app\layout.tsx:117:13)
+  115 |             <Header />
+  116 |             <main className="flex-1">{children}</main>
+> 117 |             <Footer />
+      |             ^
+  118 |           </LenisProvider>
+  119 |         </ThemeProvider>
+  120 |       </body>
+[browser] Uncaught ReferenceError: useState is not defined
+    at Footer (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/_0apypc3._.js?id=%255Bproject%255D%252Fsrc%252Fcomponents%252Flayout%252Ffooter.tsx+%255Bapp-client%255D+%2528ecmascript%2529:65:35)
+    at Object.react_stack_bottom_frame (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:15037:24)
+    at renderWithHooks (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:4620:24)
+    at updateFunctionComponent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6081:21)
+    at beginWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6665:639)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9555:97)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:186)
+    at performSyncWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10263:9)
+    at flushSyncWorkAcrossRoots_impl (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10179:316)
+    at processRootScheduleInMicrotask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10200:106)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10274:158)
+    at RootLayout (src\app\layout.tsx:117:13)
+  115 |             <Header />
+  116 |             <main className="flex-1">{children}</main>
+> 117 |             <Footer />
+      |             ^
+  118 |           </LenisProvider>
+  119 |         </ThemeProvider>
+  120 |       </body>
+✓ Compiled in 198ms
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ ReferenceError: mounted is not defined
+    at Footer (src\components\layout\footer.tsx:75:18)
+  73 |
+  74 |               <div className="mt-8 flex justify-center md:justify-start">
+> 75 |                 {mounted ? (
+     |                  ^
+  76 |                   <Image
+  77 |                     src={logoSrc}
+  78 |                     alt="EY Landscape Architecture" {
+  digest: '3507213485'
+}
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:186)
+    at performSyncWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10263:9)
+    at flushSyncWorkAcrossRoots_impl (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10179:316)
+    at flushSyncWork$1 (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9230:86)
+    at Object.scheduleRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:299:13)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:391:33)
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:384:38)
+    at applyUpdate (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:878:31)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:886:13) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:186)
+    at performSyncWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10263:9)
+    at flushSyncWorkAcrossRoots_impl (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10179:316)
+    at flushSyncWork$1 (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9230:86)
+    at Object.scheduleRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:299:13)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:391:33)
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:384:38)
+    at applyUpdate (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:878:31)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:886:13) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+[browser] Uncaught ReferenceError: mounted is not defined
+    at Footer (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/_0apypc3._.js?id=%255Bproject%255D%252Fsrc%252Fcomponents%252Flayout%252Ffooter.tsx+%255Bapp-client%255D+%2528ecmascript%2529:144:55)
+    at Object.react_stack_bottom_frame (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:15037:24)
+    at renderWithHooks (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:4620:24)
+    at updateFunctionComponent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6081:21)
+    at beginWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6665:639)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9555:97)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9098:47)
+    at performSyncWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10263:9)
+    at flushSyncWorkAcrossRoots_impl (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10179:316)
+    at flushSyncWork$1 (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9230:86)
+    at Object.scheduleRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:299:13)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:391:33)
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:384:38)
+    at applyUpdate (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:878:31)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:886:13)
+    at RootLayout (src\app\layout.tsx:117:13)
+  115 |             <Header />
+  116 |             <main className="flex-1">{children}</main>
+> 117 |             <Footer />
+      |             ^
+  118 |           </LenisProvider>
+  119 |         </ThemeProvider>
+  120 |       </body>
+[browser] Uncaught ReferenceError: mounted is not defined
+    at Footer (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/_0apypc3._.js?id=%255Bproject%255D%252Fsrc%252Fcomponents%252Flayout%252Ffooter.tsx+%255Bapp-client%255D+%2528ecmascript%2529:144:55)
+    at Object.react_stack_bottom_frame (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:15037:24)
+    at renderWithHooks (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:4620:24)
+    at updateFunctionComponent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6081:21)
+    at beginWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6665:639)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9555:97)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9098:47)
+    at performSyncWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10263:9)
+    at flushSyncWorkAcrossRoots_impl (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10179:316)
+    at flushSyncWork$1 (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9230:86)
+    at Object.scheduleRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:299:13)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:391:33)
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:384:38)
+    at applyUpdate (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:878:31)
+    at <unknown> (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:886:13)
+    at RootLayout (src\app\layout.tsx:117:13)
+  115 |             <Header />
+  116 |             <main className="flex-1">{children}</main>
+> 117 |             <Footer />
+      |             ^
+  118 |           </LenisProvider>
+  119 |         </ThemeProvider>
+  120 |       </body>
+⨯ ReferenceError: mounted is not defined
+    at Footer (src\components\layout\footer.tsx:75:18)
+  73 |
+  74 |               <div className="mt-8 flex justify-center md:justify-start">
+> 75 |                 {mounted ? (
+     |                  ^
+  76 |                   <Image
+  77 |                     src={logoSrc}
+  78 |                     alt="EY Landscape Architecture" {
+  digest: '3507213485'
+}
+ GET / 500 in 1066ms (next.js: 146ms, application-code: 920ms)
+ GET /projects/80s-coastal-park 500 in 321ms (next.js: 121ms, generate-params: 7ms, application-code: 200ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:186)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at completeUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:186)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6945:102)
+[browser] Uncaught ReferenceError: mounted is not defined
+    at Footer (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/_0apypc3._.js:943:55)
+    at Object.react_stack_bottom_frame (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:15037:24)
+    at renderWithHooks (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:4620:24)
+    at updateFunctionComponent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6081:21)
+    at beginWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6665:639)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9555:97)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9098:47)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64)
+    at RootLayout (src\app\layout.tsx:117:13)
+  115 |             <Header />
+  116 |             <main className="flex-1">{children}</main>
+> 117 |             <Footer />
+      |             ^
+  118 |           </LenisProvider>
+  119 |         </ThemeProvider>
+  120 |       </body>
+[browser] Uncaught ReferenceError: mounted is not defined
+    at Footer (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/_0apypc3._.js:943:55)
+    at Object.react_stack_bottom_frame (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:15037:24)
+    at renderWithHooks (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:4620:24)
+    at updateFunctionComponent (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6081:21)
+    at beginWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6665:639)
+    at runWithFiberInDEV (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at performUnitOfWork (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9555:97)
+    at workLoopSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9449:40)
+    at renderRootSync (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9433:13)
+    at performWorkOnRoot (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9098:47)
+    at performWorkOnRootViaSchedulerTask (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/Users/User/Desktop/SketchUp/Open Code/landscape-portfolio/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64)
+    at RootLayout (src\app\layout.tsx:117:13)
+  115 |             <Header />
+  116 |             <main className="flex-1">{children}</main>
+> 117 |             <Footer />
+      |             ^
+  118 |           </LenisProvider>
+  119 |         </ThemeProvider>
+  120 |       </body>
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 212ms
+ GET / 200 in 566ms (next.js: 58ms, application-code: 508ms)
+ GET /projects/80s-coastal-park 200 in 359ms (next.js: 52ms, generate-params: 4ms, application-code: 307ms)
+✓ Compiled in 84ms
+ GET / 200 in 118ms (next.js: 52ms, application-code: 66ms)
+ GET /projects/80s-coastal-park 200 in 44ms (next.js: 15ms, generate-params: 5ms, application-code: 29ms)
+ GET / 200 in 186ms (next.js: 6ms, application-code: 180ms)
+ GET / 200 in 56ms (next.js: 2ms, application-code: 54ms)
+ GET / 200 in 66ms (next.js: 4ms, application-code: 62ms)
+ GET / 200 in 55ms (next.js: 3ms, application-code: 52ms)
+ GET / 200 in 50ms (next.js: 3ms, application-code: 48ms)
+ GET / 200 in 77ms (next.js: 3ms, application-code: 73ms)

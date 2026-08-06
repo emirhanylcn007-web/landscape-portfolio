@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-stone: var(--stone);
+  --color-gold: var(--gold);
+
+  --color-sage-50: var(--sage-50);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-300: var(--sage-300);
+  --color-sage-400: var(--sage-400);
+  --color-sage-500: var(--sage-500);
+  --color-sage-600: var(--sage-600);
+  --color-sage-700: var(--sage-700);
+  --color-sage-800: var(--sage-800);
+  --color-sage-900: var(--sage-900);
+  --color-sage-950: var(--sage-950);
+
+  --color-earth-50: var(--earth-50);
+  --color-earth-100: var(--earth-100);
+  --color-earth-200: var(--earth-200);
+  --color-earth-300: var(--earth-300);
+  --color-earth-400: var(--earth-400);
+  --color-earth-500: var(--earth-500);
+  --color-earth-600: var(--earth-600);
+  --color-earth-700: var(--earth-700);
+  --color-earth-800: var(--earth-800);
+  --color-earth-900: var(--earth-900);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(0.985 0.002 120);
+  --foreground: oklch(0.185 0.02 120);
+  --card: oklch(0.98 0.003 120);
+  --card-foreground: oklch(0.185 0.02 120);
+  --popover: oklch(0.985 0.002 120);
+  --popover-foreground: oklch(0.185 0.02 120);
+  --primary: oklch(0.42 0.04 160);
+  --primary-foreground: oklch(0.97 0.01 120);
+  --secondary: oklch(0.38 0.02 90);
+  --secondary-foreground: oklch(0.97 0.01 120);
+  --muted: oklch(0.965 0.005 120);
+  --muted-foreground: oklch(0.52 0.01 120);
+  --accent: oklch(0.55 0.12 200);
+  --accent-foreground: oklch(0.97 0.01 120);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.90 0.01 120);
+  --input: oklch(0.90 0.01 120);
+  --ring: oklch(0.55 0.06 160);
+  --stone: oklch(0.38 0.02 90);
+  --gold: oklch(0.55 0.12 60);
+
+  --sage-50: oklch(0.985 0.005 160);
+  --sage-100: oklch(0.955 0.015 160);
+  --sage-200: oklch(0.90 0.02 160);
+  --sage-300: oklch(0.82 0.03 160);
+  --sage-400: oklch(0.70 0.04 160);
+  --sage-500: oklch(0.58 0.05 160);
+  --sage-600: oklch(0.50 0.05 160);
+  --sage-700: oklch(0.42 0.04 160);
+  --sage-800: oklch(0.32 0.03 160);
+  --sage-900: oklch(0.24 0.025 160);
+  --sage-950: oklch(0.16 0.02 160);
+
+  --earth-50: oklch(0.97 0.005 90);
+  --earth-100: oklch(0.94 0.01 90);
+  --earth-200: oklch(0.88 0.015 90);
+  --earth-300: oklch(0.78 0.02 90);
+  --earth-400: oklch(0.65 0.025 90);
+  --earth-500: oklch(0.55 0.03 90);
+  --earth-600: oklch(0.48 0.025 90);
+  --earth-700: oklch(0.38 0.02 90);
+  --earth-800: oklch(0.28 0.015 90);
+  --earth-900: oklch(0.20 0.01 90);
+}
+
+.dark {
+  --background: oklch(0.145 0.01 120);
+  --foreground: oklch(0.92 0.01 120);
+  --card: oklch(0.18 0.01 120);
+  --card-foreground: oklch(0.92 0.01 120);
+  --popover: oklch(0.18 0.01 120);
+  --popover-foreground: oklch(0.92 0.01 120);
+  --primary: oklch(0.72 0.06 160);
+  --primary-foreground: oklch(0.15 0.01 120);
+  --secondary: oklch(0.35 0.015 90);
+  --secondary-foreground: oklch(0.92 0.01 120);
+  --muted: oklch(0.22 0.01 120);
+  --muted-foreground: oklch(0.65 0.01 120);
+  --accent: oklch(0.65 0.09 200);
+  --accent-foreground: oklch(0.15 0.01 120);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.25 0.01 120);
+  --input: oklch(0.25 0.01 120);
+  --ring: oklch(0.65 0.08 160);
+  --stone: oklch(0.35 0.015 90);
+  --gold: oklch(0.62 0.1 60);
+
+  --sage-50: oklch(0.16 0.02 160);
+  --sage-100: oklch(0.24 0.025 160);
+  --sage-200: oklch(0.32 0.03 160);
+  --sage-300: oklch(0.42 0.04 160);
+  --sage-400: oklch(0.50 0.05 160);
+  --sage-500: oklch(0.58 0.05 160);
+  --sage-600: oklch(0.70 0.04 160);
+  --sage-700: oklch(0.82 0.03 160);
+  --sage-800: oklch(0.90 0.02 160);
+  --sage-900: oklch(0.94 0.015 160);
+  --sage-950: oklch(0.97 0.005 160);
+
+  --earth-50: oklch(0.20 0.01 90);
+  --earth-100: oklch(0.28 0.015 90);
+  --earth-200: oklch(0.38 0.02 90);
+  --earth-300: oklch(0.48 0.025 90);
+  --earth-400: oklch(0.55 0.03 90);
+  --earth-500: oklch(0.65 0.025 90);
+  --earth-600: oklch(0.78 0.02 90);
+  --earth-700: oklch(0.88 0.015 90);
+  --earth-800: oklch(0.94 0.01 90);
+  --earth-900: oklch(0.96 0.005 90);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
