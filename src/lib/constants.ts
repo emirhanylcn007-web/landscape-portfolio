@@ -18,7 +18,7 @@ export const siteConfig: {
   tagline: "Landscape Architecture",
   description:
     "Landscape architecture portfolio by Emirhan Yalçın — academic projects in landscape design, master planning, 3D visualization, and presentation development.",
-  url: "https://ey-landscape.com",
+  url: "https://www.emirhanylcn.com",
   email: "emirhan.ylcn007@gmail.com",
   phone: "+90 505 848 13 29",
   address: "Van, İpekyolu, Türkiye",

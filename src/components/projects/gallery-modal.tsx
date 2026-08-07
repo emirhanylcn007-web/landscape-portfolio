@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react"
 import Image from "next/image"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useDialogFocus } from "@/hooks/use-dialog-focus"
 import type { GalleryItem } from "@/types"
 
 interface GalleryModalProps {
@@ -23,6 +24,8 @@ export function GalleryModal({
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
   const containerRef = useRef<HTMLDivElement>(null)
 
+  useDialogFocus(isOpen, containerRef, onClose)
+
   const goTo = useCallback(
     (offset: number) => {
       setCurrentIndex((prev) => (prev + offset + items.length) % items.length)
@@ -39,9 +42,7 @@ export function GalleryModal({
     document.body.style.overflow = "hidden"
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose()
-      } else if (e.key === "ArrowLeft") {
+      if (e.key === "ArrowLeft") {
         goPrev()
       } else if (e.key === "ArrowRight") {
         goNext()
@@ -53,7 +54,7 @@ export function GalleryModal({
       window.removeEventListener("keydown", handleKeyDown)
       document.body.style.overflow = ""
     }
-  }, [isOpen, onClose, goNext, goPrev])
+  }, [isOpen, goNext, goPrev])
 
   const currentItem = items[currentIndex]
 
@@ -73,6 +74,7 @@ export function GalleryModal({
           }}
           role="dialog"
           aria-modal="true"
+          tabIndex={-1}
           aria-label={`Image ${currentIndex + 1} of ${items.length}`}
         >
           <button

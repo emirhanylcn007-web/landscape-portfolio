@@ -20,14 +20,38 @@ export function ContactCTA() {
 
   const [formState, setFormState] = useState({ name: "", email: "", message: "" })
   const [submitting, setSubmitting] = useState(false)
+  const honeypotRef = useRef<HTMLInputElement>(null)
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    if (submitting) return
     setSubmitting(true)
-    await new Promise((r) => setTimeout(r, 1200))
-    toast.success("Message sent. I will get back to you soon.")
-    setFormState({ name: "", email: "", message: "" })
-    setSubmitting(false)
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          subject: "Portfolio Inquiry",
+          message: formState.message,
+          website: honeypotRef.current?.value ?? "",
+        }),
+      })
+
+      if (!response.ok) {
+        toast.error("Message could not be sent. Please try again.")
+        return
+      }
+
+      toast.success("Message sent. I will get back to you soon.")
+      setFormState({ name: "", email: "", message: "" })
+    } catch {
+      toast.error("Message could not be sent. Please try again.")
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -75,6 +99,16 @@ export function ContactCTA() {
               className="md:col-span-7 lg:col-span-7"
             >
               <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="home-contact-website">Website</label>
+                  <input
+                    id="home-contact-website"
+                    type="text"
+                    ref={honeypotRef}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label

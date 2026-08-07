@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next"
 import { siteConfig } from "@/lib/constants"
-import { projects } from "@/data/projects"
+import { getPublicProjects } from "@/lib/stores/projects-store"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic"
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url
 
   const staticRoutes = [
@@ -12,7 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 },
   ]
 
-  const projectRoutes = projects.map((project) => ({
+  const publicProjects = await getPublicProjects()
+
+  const projectRoutes = publicProjects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

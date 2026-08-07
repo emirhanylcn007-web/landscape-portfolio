@@ -46,8 +46,7 @@ export function ProjectPresentation({ project }: { project: Project }) {
                 alt={project.presentationBoard.title}
                 width={1920}
                 height={1357}
-                unoptimized
-                loading="eager"
+                sizes="100vw"
                 className="w-full h-auto"
               />
             </motion.div>

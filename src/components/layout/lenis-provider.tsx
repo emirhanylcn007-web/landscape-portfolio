@@ -2,10 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react"
 import Lenis from "lenis"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-
-gsap.registerPlugin(ScrollTrigger)
 
 declare global {
   interface Window {
@@ -31,8 +27,6 @@ export function LenisProvider({ children }: LenisProviderProps) {
       syncTouch: true,
       anchors: true,
     })
-
-    lenis.on("scroll", ScrollTrigger.update)
 
     function raf(time: number) {
       lenis.raf(time)

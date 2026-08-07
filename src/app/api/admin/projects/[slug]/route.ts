@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from "next/server"
+import { del } from "@vercel/blob"
 import { isAdmin } from "@/lib/auth"
 import { isKVConfigured } from "@/lib/kv"
 import { validateProjectInput } from "@/lib/admin/validation"
+import { isBlobUrl } from "@/lib/admin/media"
 import {
   deleteProject,
   DuplicateSlugError,
   getAdminProjectBySlug,
   updateProject,
 } from "@/lib/stores/projects-store"
+import type { AdminProject } from "@/lib/stores/types"
 
 function storageNotConfigured() {
   return NextResponse.json(
@@ -17,6 +20,34 @@ function storageNotConfigured() {
     },
     { status: 503 }
   )
+}
+
+function projectBlobUrls(project: AdminProject): string[] {
+  const urls: string[] = []
+  const push = (value: string | undefined) => {
+    if (value && isBlobUrl(value)) urls.push(value)
+  }
+  push(project.heroImage)
+  push(project.masterplanImage)
+  push(project.pdfFile)
+  push(project.media?.src)
+  push(project.media?.poster)
+  push(project.presentationBoard?.src)
+  for (const item of project.gallery ?? []) push(item.src)
+  return urls
+}
+
+async function deleteProjectBlobs(project: AdminProject): Promise<void> {
+  const token = process.env.BLOB_READ_WRITE_TOKEN
+  if (!token) return
+  const urls = projectBlobUrls(project)
+  for (const url of urls) {
+    try {
+      await del(url, { token })
+    } catch (error) {
+      console.error(`[admin] Failed to delete blob for deleted project`, { url, error })
+    }
+  }
 }
 
 interface RouteContext {
@@ -85,9 +116,16 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
   }
   const { slug } = await context.params
   try {
+    const project = await getAdminProjectBySlug(slug)
     const deleted = await deleteProject(slug)
     if (!deleted) {
       return NextResponse.json({ error: "Not found." }, { status: 404 })
+    }
+    if (project) {
+      // Best-effort cleanup of the deleted project's own Vercel Blob assets.
+      // Only blob URLs belonging to this project are removed; a failure here
+      // must never fail the delete or risk unrelated media.
+      await deleteProjectBlobs(project)
     }
     return NextResponse.json({ ok: true })
   } catch {

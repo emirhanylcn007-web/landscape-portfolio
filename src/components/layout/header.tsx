@@ -9,6 +9,7 @@ import { useTheme } from "next-themes"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { navLinks } from "@/lib/constants"
+import { useDialogFocus } from "@/hooks/use-dialog-focus"
 import LogoHorizontalLight from "@/../public/brand/ey-logo-horizontal-light.svg"
 import LogoHorizontalDark from "@/../public/brand/ey-logo-horizontal-dark.svg"
 import LogoIconTransparent from "@/../public/brand/ey-icon-transparent.svg"
@@ -52,9 +53,13 @@ export function Header() {
   const [mounted, setMounted] = useState(false)
   const lastScrollY = useRef(0)
   const ticking = useRef(false)
+  const menuRef = useRef<HTMLElement>(null)
   const { resolvedTheme = "light" } = useTheme()
   const pathname = usePathname()
   const isHome = pathname === "/"
+  const isOverlay = isHome && !scrolled
+
+  useDialogFocus(isOpen, menuRef, () => setIsOpen(false))
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -172,13 +177,13 @@ export function Header() {
                   scroll={link.href.startsWith("/#") ? false : undefined}
                   className={cn(
                     "relative px-4 py-2 text-[0.8125rem] font-medium tracking-wide transition-colors duration-300 rounded-lg",
-                    scrolled
+                    isOverlay
                       ? isActive
-                        ? "text-foreground"
-                        : "text-foreground/50 hover:text-foreground/80 hover:bg-foreground/[0.03]"
-                      : isActive
                         ? "text-white"
                         : "text-white/55 hover:text-white/85 hover:bg-white/[0.06]"
+                      : isActive
+                        ? "text-foreground"
+                        : "text-foreground/50 hover:text-foreground/80 hover:bg-foreground/[0.03]"
                   )}
                 >
                   {link.label}
@@ -192,7 +197,7 @@ export function Header() {
                       }}
                       className={cn(
                         "absolute bottom-0 left-1/2 h-[2px] w-5 -translate-x-1/2 rounded-full",
-                        scrolled ? "bg-foreground/20" : "bg-white/30"
+                        isOverlay ? "bg-white/30" : "bg-foreground/20"
                       )}
                     />
                   )}
@@ -207,9 +212,9 @@ export function Header() {
               href="/contact"
               className={cn(
                 "inline-flex h-10 items-center rounded-full px-6 text-[0.8125rem] font-medium tracking-wide transition-all duration-300 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                scrolled
-                  ? "border border-foreground/[0.1] bg-foreground/[0.02] text-foreground/75 hover:border-foreground/[0.18] hover:bg-foreground/[0.05] hover:text-foreground hover:shadow-sm"
-                  : "border border-white/15 bg-white/[0.06] text-white/85 backdrop-blur-md hover:border-white/30 hover:bg-white/[0.1] hover:text-white hover:shadow-sm"
+                isOverlay
+                  ? "border border-white/15 bg-white/[0.06] text-white/85 backdrop-blur-md hover:border-white/30 hover:bg-white/[0.1] hover:text-white hover:shadow-sm"
+                  : "border border-foreground/[0.1] bg-foreground/[0.02] text-foreground/75 hover:border-foreground/[0.18] hover:bg-foreground/[0.05] hover:text-foreground hover:shadow-sm"
               )}
             >
               Start a Project
@@ -223,9 +228,9 @@ export function Header() {
               "flex size-10 items-center justify-center rounded-full transition-colors duration-300 md:hidden",
               isOpen
                 ? "bg-foreground/[0.08]"
-                : scrolled
-                  ? "hover:bg-foreground/[0.05]"
-                  : "hover:bg-white/[0.08]"
+                : isOverlay
+                  ? "hover:bg-white/[0.08]"
+                  : "hover:bg-foreground/[0.05]"
             )}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
@@ -234,14 +239,14 @@ export function Header() {
               <X
                 className={cn(
                   "size-5",
-                  scrolled ? "text-foreground" : "text-white"
+                  isOverlay ? "text-white" : "text-foreground"
                 )}
               />
             ) : (
               <Menu
                 className={cn(
                   "size-5",
-                  scrolled ? "text-foreground/80" : "text-white/85"
+                  isOverlay ? "text-white/85" : "text-foreground/80"
                 )}
               />
             )}
@@ -263,6 +268,7 @@ export function Header() {
               aria-hidden="true"
             />
             <motion.aside
+              ref={menuRef}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -271,6 +277,7 @@ export function Header() {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
+              tabIndex={-1}
             >
               <div className="flex h-18 items-center justify-between px-6">
                 <div className="flex items-center gap-2">
