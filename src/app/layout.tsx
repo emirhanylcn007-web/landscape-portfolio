@@ -2,9 +2,7 @@ import type { Metadata } from "next"
 import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/layout/theme-provider"
-import { LenisProvider } from "@/components/layout/lenis-provider"
-import { Header } from "@/components/layout/header"
-import { Footer } from "@/components/layout/footer"
+import { SiteShell } from "@/components/layout/site-shell"
 import { RouteScrollReset } from "@/components/layout/route-scroll-reset"
 import { siteConfig } from "@/lib/constants"
 import Script from "next/script"
@@ -110,12 +108,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <LenisProvider>
-            <RouteScrollReset />
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </LenisProvider>
+          <RouteScrollReset />
+          <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
     </html>

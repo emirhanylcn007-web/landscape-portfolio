@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import { siteConfig } from "@/lib/constants"
-import { projects } from "@/data/projects"
+import { getPublicProjects } from "@/lib/stores/projects-store"
 import { ProjectsList } from "@/components/projects/projects-list"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
   },
 }
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getPublicProjects()
   return <ProjectsList projects={projects} />
 }

@@ -267,6 +267,7 @@ export function getNextProject(
   currentSlug: string,
 ): Project | undefined {
   const current = projects.find((p) => p.slug === currentSlug)
-  if (!current) return undefined
-  return projects.find((p) => p.slug === current.nextProject.slug)
+  const next = current?.nextProject
+  if (!next) return undefined
+  return projects.find((p) => p.slug === next.slug)
 }

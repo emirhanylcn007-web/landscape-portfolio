@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { projects, getProject } from "@/data/projects"
+import { getProjectBySlug } from "@/lib/stores/projects-store"
 import { siteConfig } from "@/lib/constants"
 import { ProjectDetail } from "@/components/projects/project-detail"
 
@@ -8,15 +8,13 @@ interface ProjectPageProps {
   params: Promise<{ slug: string }>
 }
 
-export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
-}
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params
-  const project = getProject(slug)
+  const project = await getProjectBySlug(slug)
 
   if (!project) return {}
 
@@ -51,7 +49,7 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
-  const project = getProject(slug)
+  const project = await getProjectBySlug(slug)
 
   if (!project) notFound()
 

@@ -114,7 +114,7 @@ export function Services() {
               },
               hidden: {},
             }}
-            className="grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-5 lg:gap-5"
+            className="grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-2 lg:gap-5"
           >
             {SERVICES.map((service) => {
               const Icon = service.icon

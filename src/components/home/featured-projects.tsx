@@ -6,11 +6,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { Container } from "@/components/ui/container"
-import { projects } from "@/data/projects"
 import type { Project } from "@/types"
-
-const featuredSlugs = ["kizilay-camp", "80s-coastal-park"]
-const featured = projects.filter((p) => featuredSlugs.includes(p.slug))
 
 function FeaturedCard({
   project,
@@ -86,7 +82,7 @@ function FeaturedCard({
   )
 }
 
-export function FeaturedProjects() {
+export function FeaturedProjects({ projects }: { projects: Project[] }) {
   const headingRef = useRef<HTMLDivElement>(null)
   const headingInView = useInView(headingRef, { once: true, margin: "-80px" })
 
@@ -110,7 +106,7 @@ export function FeaturedProjects() {
           </motion.div>
 
           <div className="flex flex-col gap-y-12 sm:gap-y-16 md:gap-y-20">
-            {featured.map((project, i) => (
+            {projects.map((project, i) => (
               <FeaturedCard
                 key={project.slug}
                 project={project}

@@ -1,5 +1,7 @@
 import { NextRequest } from "next/server"
 import { Resend } from "resend"
+import { isRateLimited } from "@/lib/rate-limit"
+import { saveMessage } from "@/lib/stores/messages-store"
 
 const RECIPIENT_EMAIL = "emirhan.ylcn007@gmail.com"
 
@@ -14,9 +16,8 @@ const MAX_LENGTH = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX = 5
-const rateLimitHits = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_WINDOW_SECONDS = 60
 
 function clean(value: string): string {
   return value
@@ -25,21 +26,15 @@ function clean(value: string): string {
     .trim()
 }
 
-function isRateLimited(clientIp: string): boolean {
-  const now = Date.now()
-  const entry = rateLimitHits.get(clientIp)
-  if (!entry || entry.resetAt <= now) {
-    rateLimitHits.set(clientIp, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
-    return false
-  }
-  entry.count += 1
-  return entry.count > RATE_LIMIT_MAX
-}
-
 export async function POST(request: NextRequest) {
   const forwarded = request.headers.get("x-forwarded-for")
   const clientIp = forwarded ? forwarded.split(",")[0].trim() : "unknown"
-  if (isRateLimited(clientIp)) {
+  if (
+    await isRateLimited("contact", clientIp, {
+      limit: RATE_LIMIT_MAX,
+      windowSeconds: RATE_LIMIT_WINDOW_SECONDS,
+    })
+  ) {
     return Response.json(
       { error: "Too many requests. Please try again later." },
       { status: 429 }
@@ -94,6 +89,14 @@ export async function POST(request: NextRequest) {
       { error: "Validation failed.", fields: fieldErrors },
       { status: 400 }
     )
+  }
+
+  // Best-effort persistence for the admin panel. Storage failures are logged
+  // and must never block the existing Resend email delivery path.
+  try {
+    await saveMessage({ name, email, subject, message, phone, projectType })
+  } catch (persistError) {
+    console.error("Contact message could not be persisted", persistError)
   }
 
   const apiKey = process.env.RESEND_API_KEY

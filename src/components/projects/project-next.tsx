@@ -11,6 +11,8 @@ export function ProjectNext({ project }: { project: Project }) {
   const sectionRef = useRef<HTMLElement>(null)
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" })
 
+  if (!project.nextProject) return null
+
   return (
     <section
       ref={sectionRef}

@@ -97,7 +97,7 @@ export interface Project {
     description: string
   }
   pdfFile?: string
-  nextProject: {
+  nextProject?: {
     slug: string
     title: string
     thumbnail: string
