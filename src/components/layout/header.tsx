@@ -296,7 +296,10 @@ export function Header() {
                 </button>
               </div>
 
-              <nav className="flex flex-1 flex-col justify-center gap-1 px-8 pb-20">
+              <nav
+                translate="no"
+                className="flex flex-1 flex-col justify-center gap-1 px-8 pb-20"
+              >
                 {navLinks.map((link, i) => {
                   const isActive = isLinkActive(link.href)
                   return (

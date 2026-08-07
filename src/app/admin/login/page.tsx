@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-background px-6 py-16">
+    <div translate="no" className="flex min-h-screen w-full items-center justify-center bg-background px-6 py-16">
       <div className="w-full max-w-md">
         <div className="mb-10 flex flex-col items-center text-center">
           <div className="flex size-16 items-center justify-center rounded-2xl border border-foreground/[0.06] bg-card">

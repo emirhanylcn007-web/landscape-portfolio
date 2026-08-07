@@ -132,7 +132,11 @@ export function ContactForm() {
             placeholder="Your name"
           />
           {errors.name && (
-            <p id="contact-name-error" className="mt-1.5 text-xs text-destructive">
+            <p
+              translate="no"
+              id="contact-name-error"
+              className="mt-1.5 text-xs text-destructive"
+            >
               {errors.name}
             </p>
           )}
@@ -158,7 +162,11 @@ export function ContactForm() {
             placeholder="you@example.com"
           />
           {errors.email && (
-            <p id="contact-email-error" className="mt-1.5 text-xs text-destructive">
+            <p
+              translate="no"
+              id="contact-email-error"
+              className="mt-1.5 text-xs text-destructive"
+            >
               {errors.email}
             </p>
           )}
@@ -184,11 +192,15 @@ export function ContactForm() {
           className={inputClasses}
           placeholder="How can I help?"
         />
-        {errors.subject && (
-          <p id="contact-subject-error" className="mt-1.5 text-xs text-destructive">
-            {errors.subject}
-          </p>
-        )}
+          {errors.subject && (
+            <p
+              translate="no"
+              id="contact-subject-error"
+              className="mt-1.5 text-xs text-destructive"
+            >
+              {errors.subject}
+            </p>
+          )}
       </div>
 
       <div>
@@ -252,7 +264,11 @@ export function ContactForm() {
           placeholder="Tell me about your project..."
         />
         {errors.message && (
-          <p id="contact-message-error" className="mt-1.5 text-xs text-destructive">
+          <p
+            translate="no"
+            id="contact-message-error"
+            className="mt-1.5 text-xs text-destructive"
+          >
             {errors.message}
           </p>
         )}
@@ -271,6 +287,7 @@ export function ContactForm() {
 
       <button
         type="submit"
+        translate="no"
         disabled={status === "loading"}
         className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground shadow-md shadow-primary/[0.08] transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/[0.12] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
@@ -289,6 +306,7 @@ export function ContactForm() {
 
       {status === "success" && (
         <motion.div
+          translate="no"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           role="status"
@@ -309,6 +327,7 @@ export function ContactForm() {
 
       {status === "error" && (
         <motion.div
+          translate="no"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           role="alert"

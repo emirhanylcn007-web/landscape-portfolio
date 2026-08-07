@@ -75,10 +75,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      translate="no"
-      suppressHydrationWarning
+    <html lang="en" suppressHydrationWarning
       className={`${inter.variable} ${playfair.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground">

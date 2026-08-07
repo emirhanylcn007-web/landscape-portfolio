@@ -64,6 +64,7 @@ export function GalleryModal({
         <motion.div
           key="gallery-modal-bg"
           ref={containerRef}
+          translate="no"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

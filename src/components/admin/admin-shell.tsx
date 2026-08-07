@@ -131,7 +131,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   )
 
   return (
-    <div className="min-h-screen w-full bg-background">
+    <div translate="no" className="min-h-screen w-full bg-background">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-foreground/[0.06] bg-card lg:block">
         {sidebar}
