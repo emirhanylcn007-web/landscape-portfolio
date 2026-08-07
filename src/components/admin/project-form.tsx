@@ -1,9 +1,10 @@
 "use client"
 
-import { useEffect, useState, type ReactNode, type FormEvent } from "react"
+import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, Loader2, Plus, Save, Trash2, Wand2 } from "lucide-react"
 import { adminFetch, AdminApiError } from "@/components/admin/api"
+import { GalleryImageUploader, MediaUpload } from "@/components/admin/media-upload"
 import {
   AdminButton,
   AdminCard,
@@ -12,6 +13,8 @@ import {
   AdminSelect,
   AdminTextarea,
 } from "@/components/admin/ui"
+import { isBlobUrl } from "@/lib/admin/media"
+import { deleteBlob } from "@/lib/admin/uploads-client"
 import type { GalleryItem } from "@/types"
 import type { AdminProject, ProjectStatus } from "@/lib/stores/types"
 
@@ -260,6 +263,19 @@ export function ProjectForm({ slug }: { slug?: string }) {
   const [saving, setSaving] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState("")
+  const pendingDeletesRef = useRef<Set<string>>(new Set())
+
+  const queueDelete = (url: string) => {
+    if (isBlobUrl(url)) pendingDeletesRef.current.add(url)
+  }
+
+  const flushDeletes = () => {
+    const urls = [...pendingDeletesRef.current]
+    pendingDeletesRef.current.clear()
+    for (const url of urls) {
+      deleteBlob(url).catch(() => {})
+    }
+  }
 
   const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -315,6 +331,7 @@ export function ProjectForm({ slug }: { slug?: string }) {
           body: JSON.stringify(payload),
         })
       }
+      flushDeletes()
       router.push("/admin/projects")
       router.refresh()
     } catch (error) {
@@ -561,30 +578,29 @@ export function ProjectForm({ slug }: { slug?: string }) {
 
         <Section title="Cover & Masterplan">
           <div className="grid gap-5 sm:grid-cols-2">
-            <AdminField
+            <MediaUpload
+              kind="image"
+              value={form.heroImage}
+              onChange={(url) => setField("heroImage", url)}
+              onDeleteBlob={queueDelete}
               label="Cover Image"
               required
               error={errors.heroImage}
-              hint="Path starting with / or an absolute URL."
-            >
-              <AdminInput
-                value={form.heroImage}
-                onChange={(e) => setField("heroImage", e.target.value)}
-                placeholder="/images/project/hero.jpg"
-              />
-            </AdminField>
+              hint="Upload from your computer or paste a URL."
+            />
             <AdminField label="Cover Image Alt Text">
               <AdminInput
                 value={form.heroAlt}
                 onChange={(e) => setField("heroAlt", e.target.value)}
               />
             </AdminField>
-            <AdminField label="Masterplan Image">
-              <AdminInput
-                value={form.masterplanImage}
-                onChange={(e) => setField("masterplanImage", e.target.value)}
-              />
-            </AdminField>
+            <MediaUpload
+              kind="image"
+              value={form.masterplanImage}
+              onChange={(url) => setField("masterplanImage", url)}
+              onDeleteBlob={queueDelete}
+              label="Masterplan Image"
+            />
             <AdminField label="Masterplan Alt Text">
               <AdminInput
                 value={form.masterplanAlt}
@@ -684,17 +700,18 @@ export function ProjectForm({ slug }: { slug?: string }) {
               className="rounded-2xl border border-foreground/[0.06] bg-foreground/[0.01] p-4"
             >
               <div className="grid gap-4 sm:grid-cols-2">
-                <AdminField label="Image" required>
-                  <AdminInput
-                    value={item.src}
-                    onChange={(e) => {
-                      const next = [...form.gallery]
-                      next[index] = { ...next[index], src: e.target.value }
-                      setField("gallery", next)
-                    }}
-                    placeholder="/images/project/image.jpg"
-                  />
-                </AdminField>
+                <MediaUpload
+                  kind="image"
+                  value={item.src}
+                  onChange={(url) => {
+                    const next = [...form.gallery]
+                    next[index] = { ...next[index], src: url }
+                    setField("gallery", next)
+                  }}
+                  onDeleteBlob={queueDelete}
+                  label="Image"
+                  required
+                />
                 <AdminField label="Layout">
                   <AdminSelect
                     value={item.layout}
@@ -748,7 +765,10 @@ export function ProjectForm({ slug }: { slug?: string }) {
                 <AdminButton
                   type="button"
                   variant="danger"
-                  onClick={() => setField("gallery", form.gallery.filter((_, i) => i !== index))}
+                  onClick={() => {
+                    queueDelete(form.gallery[index]?.src ?? "")
+                    setField("gallery", form.gallery.filter((_, i) => i !== index))
+                  }}
                 >
                   <Trash2 className="size-4" />
                   Remove image
@@ -757,9 +777,25 @@ export function ProjectForm({ slug }: { slug?: string }) {
             </div>
           ))}
           <div>
+            <GalleryImageUploader
+              onAddImages={(urls) =>
+                setField("gallery", [
+                  ...form.gallery,
+                  ...urls.map((url) => ({
+                    src: url,
+                    alt: "",
+                    title: "",
+                    description: "",
+                    layout: "standard" as GalleryItem["layout"],
+                  })),
+                ])
+              }
+            />
+          </div>
+          <div>
             <AdminButton type="button" variant="outline" onClick={addGallery}>
               <Plus className="size-4" />
-              Add gallery image
+              Add gallery image manually
             </AdminButton>
           </div>
         </Section>
@@ -776,19 +812,21 @@ export function ProjectForm({ slug }: { slug?: string }) {
           </label>
           {form.mediaEnabled && (
             <div className="grid gap-5 sm:grid-cols-2">
-              <AdminField label="Video Source" error={errors.media}>
-                <AdminInput
-                  value={form.mediaSrc}
-                  onChange={(e) => setField("mediaSrc", e.target.value)}
-                  placeholder="/videos/project.mp4"
-                />
-              </AdminField>
-              <AdminField label="Poster Image">
-                <AdminInput
-                  value={form.mediaPoster}
-                  onChange={(e) => setField("mediaPoster", e.target.value)}
-                />
-              </AdminField>
+              <MediaUpload
+                kind="video"
+                value={form.mediaSrc}
+                onChange={(url) => setField("mediaSrc", url)}
+                onDeleteBlob={queueDelete}
+                label="Video Source"
+                error={errors.media}
+              />
+              <MediaUpload
+                kind="image"
+                value={form.mediaPoster}
+                onChange={(url) => setField("mediaPoster", url)}
+                onDeleteBlob={queueDelete}
+                label="Poster Image"
+              />
               <AdminField label="Title">
                 <AdminInput
                   value={form.mediaTitle}
@@ -818,13 +856,14 @@ export function ProjectForm({ slug }: { slug?: string }) {
           </label>
           {form.presentationEnabled && (
             <div className="grid gap-5 sm:grid-cols-2">
-              <AdminField label="Board Image" error={errors.presentationBoard}>
-                <AdminInput
-                  value={form.presentationSrc}
-                  onChange={(e) => setField("presentationSrc", e.target.value)}
-                  placeholder="/images/project/presentation-board.jpg"
-                />
-              </AdminField>
+              <MediaUpload
+                kind="image"
+                value={form.presentationSrc}
+                onChange={(url) => setField("presentationSrc", url)}
+                onDeleteBlob={queueDelete}
+                label="Board Image"
+                error={errors.presentationBoard}
+              />
               <AdminField label="Title">
                 <AdminInput
                   value={form.presentationTitle}
@@ -845,13 +884,14 @@ export function ProjectForm({ slug }: { slug?: string }) {
         </Section>
 
         <Section title="Documents">
-          <AdminField label="Presentation PDF" hint="Path to a PDF in /public/documents or a URL.">
-            <AdminInput
-              value={form.pdfFile}
-              onChange={(e) => setField("pdfFile", e.target.value)}
-              placeholder="/documents/project-presentation.pdf"
-            />
-          </AdminField>
+          <MediaUpload
+            kind="pdf"
+            value={form.pdfFile}
+            onChange={(url) => setField("pdfFile", url)}
+            onDeleteBlob={queueDelete}
+            label="Presentation PDF"
+            hint="Upload a PDF from your computer or paste a URL."
+          />
         </Section>
 
         <div className="flex justify-end">
