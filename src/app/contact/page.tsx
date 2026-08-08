@@ -10,17 +10,24 @@ export const metadata: Metadata = {
     canonical: `${siteConfig.url}/contact`,
   },
   openGraph: {
-    title: `Contact — ${siteConfig.name}`,
+    title: `Contact — ${siteConfig.seoName}`,
     description:
       "Contact Emirhan Yalçın — landscape architect and visual designer for landscape design, master planning, and visualization.",
     url: `${siteConfig.url}/contact`,
     siteName: siteConfig.name,
+    images: [
+      {
+        url: `${siteConfig.url}/images/kizilay-camp/hero-render.jpg`,
+        alt: "EY Landscape Architecture — get in touch",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Contact — ${siteConfig.name}`,
+    title: `Contact — ${siteConfig.seoName}`,
     description:
       "Contact Emirhan Yalçın — landscape architect and visual designer.",
+    images: [`${siteConfig.url}/images/kizilay-camp/hero-render.jpg`],
   },
 }
 

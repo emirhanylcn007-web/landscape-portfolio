@@ -25,7 +25,7 @@ export async function generateMetadata({
     description: project.shortDescription,
     alternates: { canonical: url },
     openGraph: {
-      title: `${project.title} — ${siteConfig.name}`,
+      title: `${project.title} — ${siteConfig.seoName}`,
       description: project.shortDescription,
       url,
       siteName: siteConfig.name,
@@ -40,7 +40,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — ${siteConfig.name}`,
+      title: `${project.title} — ${siteConfig.seoName}`,
       description: project.shortDescription,
       images: [project.heroImage],
     },

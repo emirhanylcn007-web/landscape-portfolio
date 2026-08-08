@@ -34,7 +34,7 @@ export function Hero() {
       >
         <Image
           src="/images/kizilay-camp/hero-render.jpg"
-          alt="EY Landscape Architecture — Aerial landscape render"
+          alt="Aerial view of the Kızılay Camp coastal landscape project — accommodation, sports and recreational areas along the Lake Van shoreline"
           fill
           priority
           className="object-cover"

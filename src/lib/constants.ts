@@ -2,6 +2,7 @@ import type { NavLink } from "@/types"
 
 export const siteConfig: {
   name: string
+  seoName: string
   tagline: string
   description: string
   url: string
@@ -15,6 +16,7 @@ export const siteConfig: {
   }
 } = {
   name: "EY",
+  seoName: "Emirhan Yalçın",
   tagline: "Landscape Architecture",
   description:
     "Landscape architecture portfolio by Emirhan Yalçın — academic projects in landscape design, master planning, 3D visualization, and presentation development.",

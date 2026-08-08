@@ -61,34 +61,36 @@ export function AboutPreview() {
                 About Me
               </motion.span>
 
-              <div className="overflow-hidden pb-1.5">
-                <motion.h2
-                  initial={{ y: "102%" }}
-                  animate={isInView ? { y: "0%" } : {}}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.1,
-                    ease: [0.33, 1, 0.68, 1],
-                  }}
-                  className="font-serif text-[2.25rem] font-semibold leading-[1.04] tracking-[-0.025em] text-foreground md:text-[2.75rem] lg:text-[3.25rem]"
-                >
-                  Design rooted in
-                </motion.h2>
-              </div>
-              <div className="overflow-hidden pb-1.5">
-                <motion.h2
-                  initial={{ y: "102%" }}
-                  animate={isInView ? { y: "0%" } : {}}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.17,
-                    ease: [0.33, 1, 0.68, 1],
-                  }}
-                  className="font-serif text-[2.25rem] font-semibold italic leading-[1.04] tracking-[-0.025em] text-foreground md:text-[2.75rem] lg:text-[3.25rem]"
-                >
-                  nature, built with care.
-                </motion.h2>
-              </div>
+              <h2 className="font-serif text-[2.25rem] font-semibold leading-[1.04] tracking-[-0.025em] text-foreground md:text-[2.75rem] lg:text-[3.25rem]">
+                <span className="block overflow-hidden pb-1.5">
+                  <motion.span
+                    initial={{ y: "102%" }}
+                    animate={isInView ? { y: "0%" } : {}}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.1,
+                      ease: [0.33, 1, 0.68, 1],
+                    }}
+                    className="block"
+                  >
+                    Design rooted in
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden pb-1.5">
+                  <motion.span
+                    initial={{ y: "102%" }}
+                    animate={isInView ? { y: "0%" } : {}}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.17,
+                      ease: [0.33, 1, 0.68, 1],
+                    }}
+                    className="block italic"
+                  >
+                    nature, built with care.
+                  </motion.span>
+                </span>
+              </h2>
 
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
